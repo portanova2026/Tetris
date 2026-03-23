@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrapper">
+    <div id="sidebar-left">
+      <div class="panel">
+        <div class="panel-title">SCORE</div>
+        <div id="score">0</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">LEVEL</div>
+        <div id="level">1</div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">LINES</div>
+        <div id="lines">0</div>
+      </div>
+    </div>
+
+    <div id="game-container">
+      <canvas id="tetris" width="300" height="600"></canvas>
+      <div id="overlay" class="hidden">
+        <div id="overlay-title">TETRIS</div>
+        <div id="overlay-message">Drücke Enter oder Space<br>zum Starten</div>
+      </div>
+    </div>
+
+    <div id="sidebar-right">
+      <div class="panel">
+        <div class="panel-title">NEXT</div>
+        <canvas id="next-piece" width="120" height="120"></canvas>
+      </div>
+      <div class="panel controls">
+        <div class="panel-title">CONTROLS</div>
+        <div class="control-row"><span class="key">←→</span> Bewegen</div>
+        <div class="control-row"><span class="key">↑</span> Drehen</div>
+        <div class="control-row"><span class="key">↓</span> Schnell</div>
+        <div class="control-row"><span class="key">Space</span> Drop</div>
+        <div class="control-row"><span class="key">P</span> Pause</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
