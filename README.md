@@ -1,4 +1,4 @@
-# CoolSpot 🌡️❄️
+# Heatseek 🌡️
 
 Take a photo of a room, enter the current temperature, and let Claude's vision
 model point out **where the heat is getting in or being trapped** — directly on
@@ -9,7 +9,7 @@ west-facing blinds in the afternoon", etc.).
 
 1. Add a photo (the camera opens automatically on phones).
 2. Enter the current room temperature (°C / °F) and any notes.
-3. CoolSpot sends the image to the Claude API and gets back a list of "weak
+3. Heatseek sends the image to the Claude API and gets back a list of "weak
    points" with coordinates, severity, and a suggested fix.
 4. Each weak point is overlaid on the photo as a numbered, colour-coded marker.
    Tap a marker to jump to its fix.
@@ -20,7 +20,6 @@ It's a static site — no build step. Open `index.html` in a browser, or serve
 the folder:
 
 ```sh
-cd heat-optimizer
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```

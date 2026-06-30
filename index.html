@@ -1,52 +1,120 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tetris</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heatseek — Find the heat leaks in your room</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="game-wrapper">
-    <div id="sidebar-left">
-      <div class="panel">
-        <div class="panel-title">SCORE</div>
-        <div id="score">0</div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">LEVEL</div>
-        <div id="level">1</div>
-      </div>
-      <div class="panel">
-        <div class="panel-title">LINES</div>
-        <div id="lines">0</div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌡️</span>
+      <div>
+        <h1>Heatseek</h1>
+        <p class="tagline">Snap your room, get AI-spotted ways to cool it down</p>
       </div>
     </div>
+    <button id="settingsBtn" class="ghost-btn" title="API key settings">⚙️ Settings</button>
+  </header>
 
-    <div id="game-container">
-      <canvas id="tetris" width="300" height="600"></canvas>
-      <div id="overlay" class="hidden">
-        <div id="overlay-title">TETRIS</div>
-        <div id="overlay-message">Drücke Enter oder Space<br>zum Starten</div>
+  <main>
+    <!-- Settings / API key panel -->
+    <section id="settingsPanel" class="panel hidden">
+      <h2>Anthropic API key</h2>
+      <p class="muted">
+        Your photo is analyzed by Claude's vision model. The app calls the
+        Claude API directly from your browser, so you need your own API key.
+        It is stored only in this browser (localStorage) and sent only to
+        Anthropic.
+      </p>
+      <label class="field">
+        <span>API key</span>
+        <input id="apiKeyInput" type="password" placeholder="sk-ant-..." autocomplete="off" />
+      </label>
+      <div class="row">
+        <button id="saveKeyBtn" class="primary-btn">Save key</button>
+        <button id="clearKeyBtn" class="ghost-btn">Clear</button>
+        <span id="keyStatus" class="muted"></span>
       </div>
+      <p class="muted small">
+        Get a key at <strong>console.anthropic.com</strong>. Use a key with a
+        spending limit — calls cost a few cents each.
+      </p>
+    </section>
+
+    <!-- Input panel -->
+    <section class="panel" id="inputPanel">
+      <h2>1 · Add a photo of the room</h2>
+
+      <div id="dropZone" class="drop-zone">
+        <input id="fileInput" type="file" accept="image/*" capture="environment" hidden />
+        <div class="drop-inner">
+          <span class="drop-icon">📷</span>
+          <p><strong>Tap to take a photo</strong> or drop / choose an image</p>
+          <p class="muted small">On a phone this opens the camera</p>
+        </div>
+      </div>
+
+      <h2>2 · Tell us the conditions</h2>
+      <div class="conditions">
+        <label class="field">
+          <span>Current room temperature</span>
+          <div class="temp-row">
+            <input id="tempInput" type="number" inputmode="decimal" placeholder="e.g. 28" />
+            <div class="unit-toggle" role="group" aria-label="Temperature unit">
+              <button type="button" class="unit active" data-unit="C">°C</button>
+              <button type="button" class="unit" data-unit="F">°F</button>
+            </div>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Anything else worth knowing? <span class="muted">(optional)</span></span>
+          <input id="notesInput" type="text" placeholder="e.g. afternoon sun, no AC, west-facing window" />
+        </label>
+      </div>
+
+      <button id="analyzeBtn" class="primary-btn big" disabled>Find ways to cool it down</button>
+      <p id="formHint" class="muted small"></p>
+    </section>
+
+    <!-- Results panel -->
+    <section id="resultsPanel" class="panel hidden">
+      <h2>3 · Weak points</h2>
+      <p id="summary" class="summary"></p>
+
+      <div class="result-grid">
+        <div class="image-wrap">
+          <div id="imageStage" class="image-stage">
+            <img id="resultImage" alt="Your room with weak points marked" />
+            <div id="markerLayer" class="marker-layer"></div>
+          </div>
+          <p class="muted small">Tap a numbered marker to see the fix.</p>
+        </div>
+
+        <ol id="findingsList" class="findings"></ol>
+      </div>
+
+      <button id="restartBtn" class="ghost-btn">Analyze another room</button>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p id="loadingText">Looking for heat leaks…</p>
     </div>
 
-    <div id="sidebar-right">
-      <div class="panel">
-        <div class="panel-title">NEXT</div>
-        <canvas id="next-piece" width="120" height="120"></canvas>
-      </div>
-      <div class="panel controls">
-        <div class="panel-title">CONTROLS</div>
-        <div class="control-row"><span class="key">←→</span> Bewegen</div>
-        <div class="control-row"><span class="key">↑</span> Drehen</div>
-        <div class="control-row"><span class="key">↓</span> Schnell</div>
-        <div class="control-row"><span class="key">Space</span> Drop</div>
-        <div class="control-row"><span class="key">P</span> Pause</div>
-      </div>
-    </div>
-  </div>
+    <!-- Error -->
+    <div id="errorBox" class="error hidden"></div>
+  </main>
 
-  <script src="tetris.js"></script>
+  <footer class="foot muted small">
+    Heatseek uses Claude vision to suggest cooling tweaks. Suggestions are
+    estimates — use your own judgement, especially around electrical or
+    structural changes.
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

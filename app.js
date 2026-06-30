@@ -1,10 +1,10 @@
-// CoolSpot — AI heat-leak finder for rooms.
+// Heatseek — AI heat-leak finder for rooms.
 // Calls the Claude vision API directly from the browser. The user supplies
 // their own Anthropic API key (kept in localStorage, sent only to Anthropic).
 
 const MODEL = "claude-opus-4-8";
 const API_URL = "https://api.anthropic.com/v1/messages";
-const KEY_STORAGE = "coolspot_api_key";
+const KEY_STORAGE = "heatseek_api_key";
 const MAX_IMAGE_EDGE = 1024; // downscale before sending to keep cost/latency low
 
 // ---- State ----
